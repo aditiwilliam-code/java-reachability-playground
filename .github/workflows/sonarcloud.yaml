@@ -1,0 +1,28 @@
+name: SonarCloud Scan
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  sonarcloud:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build and analyze
+        run: |
+          mvn verify sonar:sonar \
+            -Dsonar.projectKey=yourkey \
+            -Dsonar.organization=yourkey \
+            -Dsonar.host.url=https://sonarcloud.io
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
